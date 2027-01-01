@@ -1,6 +1,6 @@
 # Odoo 19 Installer Test Environment
 
-This folder provides a minimal Docker setup to exercise the `odoo_install.sh` script in a clean Ubuntu 24.04 container.
+This folder provides a minimal Docker setup to exercise the `odoo_install.sh` script in a clean Ubuntu 24.04 container. The container runs systemd, because the installer creates a systemd service, so it starts in privileged mode.
 
 ## Prerequisites
 - Docker 24+
@@ -9,6 +9,10 @@ This folder provides a minimal Docker setup to exercise the `odoo_install.sh` sc
 ## Build the Image
 ```bash
 docker compose build
+```
+To test on Ubuntu 22.04 instead:
+```bash
+docker compose build --build-arg UBUNTU_VERSION=22.04
 ```
 
 ## Start the Test Container
@@ -31,7 +35,7 @@ docker compose up -d
    /opt/odoo-install/odoo_install.sh
    ```
 
-The script runs as root inside the container, so the bundled `sudo` calls succeed without additional configuration. The Docker image already sets locale and timezone data to avoid interactive prompts from `tzdata`.
+The script runs as root inside the container, so the bundled `sudo` calls succeed without additional configuration. Odoo is published on http://localhost:8069. The Docker image already sets locale and timezone data to avoid interactive prompts from `tzdata`.
 
 ## Reset the Environment
 To destroy the test container and start fresh:
